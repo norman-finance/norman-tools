@@ -34,7 +34,7 @@ This folder is fully standalone — copy it anywhere.
 
 | Variable | Required | Description |
 |:--|:--|:--|
-| `OPENAI_API_KEY` | **yes** | Used by `app/api/finanzamt-analysis` (model: gpt-4.1) |
+| `OPENAI_API_KEY` | **yes** | Used by `app/api/finanzamt-analysis` (model: gpt-6-luna) |
 | `UPSTASH_REDIS_REST_URL` | no | Upstash Redis for cross-instance rate limiting |
 | `UPSTASH_REDIS_REST_TOKEN` | no | — |
 
@@ -43,7 +43,7 @@ Without Upstash, an in-memory limiter is used — fine for a single instance.
 ## How it works
 
 1. Images are sent as files to the API route and analyzed with OpenAI Vision; PDFs are text-extracted in the browser (`pdfjs-dist`, worker served from `public/pdf.worker.min.mjs`) and sent as text.
-2. The route (`app/api/finanzamt-analysis/route.ts`) sanitizes personal data, enforces consent and rate limits, then asks gpt-4.1 for a structured analysis: `{ summary, keyPoints, actionRequired, urgency, deadline }`.
+2. The route (`app/api/finanzamt-analysis/route.ts`) sanitizes personal data, enforces consent and rate limits, then asks gpt-6-luna for a structured analysis: `{ summary, keyPoints, actionRequired, urgency, deadline }`.
 
 > **Note:** `pdfjs-dist` is pinned exactly — the static worker file must match the library version. If you upgrade it, re-copy `node_modules/pdfjs-dist/build/pdf.worker.min.mjs` into `public/`.
 

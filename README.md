@@ -120,7 +120,7 @@ Upload a letter from the German tax office (PDF, JPG, or PNG) and get a plain-la
 
 | Variable | Required | Description |
 |:--|:--|:--|
-| `OPENAI_API_KEY` | **yes** | OpenAI key used by the analysis route (gpt-4.1) |
+| `OPENAI_API_KEY` | **yes** | OpenAI key used by the analysis route (gpt-6-luna) |
 | `UPSTASH_REDIS_REST_URL` | no | Upstash Redis for cross-instance rate limiting |
 | `UPSTASH_REDIS_REST_TOKEN` | no | — |
 

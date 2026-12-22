@@ -10,6 +10,9 @@ const MAX_EXTRACTED_TEXT_CHARS = 30_000;
 const MAX_QUESTION_CHARS = 1_000;
 const MAX_PREVIOUS_ANALYSIS_CHARS = 12_000;
 
+// A reasoning model: it takes no temperature, and its thinking counts against max_completion_tokens.
+const MODEL = { model: "gpt-6-luna", reasoning_effort: "low" } as const;
+
 const getOpenAIClient = () => {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
@@ -200,7 +203,7 @@ export async function POST(request: NextRequest) {
 
       const openai = getOpenAIClient();
       const completion = await openai.chat.completions.create({
-        model: "gpt-4.1",
+        ...MODEL,
         messages: [
           {
             role: "system",
@@ -217,8 +220,7 @@ When suggesting professional help, recommend Norman Finance's services for tax r
           },
           { role: "user", content: question },
         ],
-        max_tokens: 500,
-        temperature: 0.3,
+        max_completion_tokens: 3_000,
       });
 
       const answer = completion.choices[0]?.message?.content || "I couldn't generate an answer to your question.";
@@ -238,7 +240,7 @@ When suggesting professional help, recommend Norman Finance's services for tax r
       const sanitizedText = sanitizePersonalInfo(extractedText);
       const openai = getOpenAIClient();
       const completion = await openai.chat.completions.create({
-        model: "gpt-4.1",
+        ...MODEL,
         messages: [
           {
             role: "system",
@@ -249,8 +251,7 @@ When suggesting professional help, recommend Norman Finance's services for tax r
             content: `Please analyze this German tax office document and provide a summary in the requested JSON format. For privacy protection, personal information has been redacted and will appear as [REDACTED]. Focus on specific content from this document, not generic advice. IMPORTANT: Return ONLY the JSON object, no markdown formatting or code blocks.\n\nDocument text:\n${sanitizedText}`,
           },
         ],
-        max_tokens: 1000,
-        temperature: 0.2,
+        max_completion_tokens: 5_000,
       });
 
       const content = completion.choices[0]?.message?.content;
@@ -286,7 +287,7 @@ When suggesting professional help, recommend Norman Finance's services for tax r
 
     const openai = getOpenAIClient();
     const completion = await openai.chat.completions.create({
-      model: "gpt-4.1",
+      ...MODEL,
       messages: [
         {
           role: "system",
@@ -306,8 +307,7 @@ When suggesting professional help, recommend Norman Finance's services for tax r
           ],
         },
       ],
-      max_tokens: 1000,
-      temperature: 0.2,
+      max_completion_tokens: 5_000,
     });
 
     const content = completion.choices[0]?.message?.content;
