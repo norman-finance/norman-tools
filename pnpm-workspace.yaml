@@ -1,2 +1,4 @@
 packages:
   - "apps/*"
+# In minutes: install a release only once it is a week old
+minimumReleaseAge: 10080

@@ -5,7 +5,7 @@
   "description": "Free, open-source mini-tools for freelancers and small businesses in Germany — invoicing, e-invoices, tax letters, and tax estimates",
   "license": "MIT",
   "author": "Norman AI GmbH",
-  "packageManager": "pnpm@10.17.1",
+  "packageManager": "pnpm@10.34.10",
   "engines": {
     "node": ">=20.9"
   },
