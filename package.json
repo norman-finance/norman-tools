@@ -9,20 +9,6 @@
   "engines": {
     "node": ">=20.9"
   },
-  "pnpm": {
-    "packageExtensions": {
-      "@hookform/resolvers@3": {
-        "peerDependencies": {
-          "zod": "*"
-        },
-        "peerDependenciesMeta": {
-          "zod": {
-            "optional": true
-          }
-        }
-      }
-    }
-  },
   "scripts": {
     "build": "pnpm -r build",
     "dev:tax-calculator": "pnpm --filter tax-calculator dev",
