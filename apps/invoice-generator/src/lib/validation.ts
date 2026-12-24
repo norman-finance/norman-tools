@@ -21,7 +21,7 @@ export const companyDataSchema = z.object({
 
 export const clientDataSchema = z.object({
   client_name: z.string().min(1, 'Client name is required').max(100, 'Client name too long'),
-  client_type: z.enum(['person', 'business'], { errorMap: () => ({ message: 'Please select Person or Business' }) }),
+  client_type: z.enum(['person', 'business'], { error: 'Please select Person or Business' }),
   client_address: z.string().min(1, 'Client address is required').max(200, 'Address too long'),
   client_zip_code: z.string().min(1, 'ZIP code is required').max(20, 'ZIP code too long'),
   client_city: z.string().min(1, 'City is required').max(100, 'City name too long'),
@@ -34,7 +34,7 @@ export const invoiceDetailsSchema = z.object({
   invoice_number: z.string().min(1, 'Invoice number is required').max(100, 'Invoice number too long'),
   issue_date: z.string().min(1, 'Issue date is required'),
   due_date: z.string().optional().or(z.literal('')),
-  sale_type: z.enum(['services', 'goods'], { errorMap: () => ({ message: 'Please select either Services or Goods' }) }),
+  sale_type: z.enum(['services', 'goods'], { error: 'Please select either Services or Goods' }),
   delivery_date: z.string().optional().or(z.literal('')),
   service_start_date: z.string().optional().or(z.literal('')),
   service_end_date: z.string().optional().or(z.literal('')),
@@ -48,7 +48,7 @@ export const paymentInfoSchema = z.object({
 
 export const invoiceSettingsSchema = z.object({
   currency: z.string().length(3, 'Currency code must be 3 characters'),
-  language: z.enum(['en', 'de'], { errorMap: () => ({ message: 'Language must be English or German' }) }),
+  language: z.enum(['en', 'de'], { error: 'Language must be English or German' }),
   is_vat_included: z.boolean(),
   is_kleinunternehmer: z.boolean(),
   payment_terms: z.string().optional(),
